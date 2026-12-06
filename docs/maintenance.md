@@ -51,8 +51,9 @@ superiority, or performance across arbitrary agent workloads.
 | P1 | Inventory and migrate remaining `PROC_IMPL` callers | List each caller, declare its runtime entrypoint, and verify equivalent outputs and traces before removing fallback code. |
 | P1 | Extend proposal rollback coverage | Add one hash-conflict or partial-change fixture; inspect the resulting state and prove unrelated files stay intact. |
 | P2 | Decide the release and optional Pages scope | Align source version/changelog with accepted capabilities; publish only after the selected delivery path is verified. |
-| P0 | Fix metric integrity and evidence gates ([review](code-review-2026-11-27.md)) | The retrieval-vs-playbook delta and claim grounding must be measured, not tautological; claim quotes must be verifiable against chunks. |
-| P0 | Make retrieval index chunk bodies | Evidence recall@4 must reach the independent BM25 baseline on the real-corpus pilot. |
+| P0 | Fix metric integrity and evidence gates ([review](code-review-2026-11-27.md)) | **Done in v0.5.0** ([PR #18](https://github.com/2sao7sao/EvolveKB/pull/18), [PR #21](https://github.com/2sao7sao/EvolveKB/pull/21), closed [#19](https://github.com/2sao7sao/EvolveKB/issues/19)): claim quotes are verified against `kb/chunks/*.jsonl`, and the demo delta is measured (`3/5 = 0.60`). |
+| P0 | Make retrieval index chunk bodies ([#20](https://github.com/2sao7sao/EvolveKB/issues/20)) | Evidence recall@4 must reach the independent BM25 baseline (`8/9`) on the real-corpus pilot. |
+| P0 | Add `insufficient_evidence` execution precondition ([review](code-review-2026-11-27.md)) | Unanswerable pilot queries are refused rather than rendered through the answer template. |
 
 Documentation work in this maintenance pass removes the unavailable Product Page
 entrypoint, aligns both READMEs with implemented foundations, and labels the static
@@ -71,9 +72,10 @@ The README banner is a project identity/flow illustration. The
 its source of truth is `python -m evolvekb.cli demo`, not pixels or hardcoded
 README values. [Provenance and refresh instructions](assets/README.md).
 
-Legacy `assets/banner.png`, `assets/architecture.svg`, and `assets/mode_matrix.svg`
-had no text references in the checked tree. Keep them until their history and any
-external use are reviewed; they are not part of the current README sequence.
+Legacy `assets/architecture.svg` and `assets/mode_matrix.svg` had no text
+references in the checked tree and remain separate from brand artwork; the
+unreferenced legacy `assets/banner.png` wallpaper was removed during the
+2026-12-05 7SAO Tongtong (`reading` pose) brand alignment.
 
 ## 中文摘要
 
@@ -84,8 +86,12 @@ external use are reviewed; they are not part of the current README sequence.
 
 ## Brand assets
 
-Both language editions use the same 1600 × 600 hero, shared seated penguin, and project-specific accent and symbol. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
+Both language editions and `docs/index.html` use the 1600 × 600 7SAO Knowledge Layer hero (`#A3D5C6` accent) with the confirmed original Tongtong (`reading` pose) from `7sao-design`. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
+
+## 2026-12-05 verification update (`v0.5.0` preparation)
+
+Re-verified on 2026-12-05 at [`ffa5b6f`](https://github.com/2sao7sao/EvolveKB/commit/ffa5b6f665745eda2e4abec8c1d3dbdb2e4fcc63) in a fresh Python 3.11.7 virtual environment: `104` pytest tests passed, `12/12` seed evals passed, `validate` passed (`no gates evaluated` on a clean checkout), and `evolvekb.cli demo` passed with measured `retrieval_vs_playbook_delta = 0.60 (3/5)`. Paid-model experiments from [`code-review-2026-11-27.md`](code-review-2026-11-27.md) (`experiments/real-validation/` and `experiments/reliability/`) were quoted with their 2026-11-27 date and not re-run.
 
 ## Tracked follow-up
 
-[Next milestone / 下一阶段任务 #13](https://github.com/2sao7sao/EvolveKB/issues/13) contains the actionable checklist. The maintenance PR [hosted CI](https://github.com/2sao7sao/EvolveKB/actions/runs/43888828759) passed on 2026-11-16 at `9675a4f`; historical runtime and provider results retain their original scope.
+[Chunk-level evidence retrieval #20](https://github.com/2sao7sao/EvolveKB/issues/20) and [Next milestone / 下一阶段任务 #13](https://github.com/2sao7sao/EvolveKB/issues/13) track the open acceptance work. The 2026-11-16 maintenance PR [hosted CI](https://github.com/2sao7sao/EvolveKB/actions/runs/43888828759) passed at `9675a4f`; historical runtime and provider results retain their original scope.

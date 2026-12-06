@@ -50,15 +50,15 @@ source_doc: examples/refund_policy.md
 - proposal: kb/proposals/...
 
 ## 2. Run gates and regression evals
-- gates: PASS (0 blocking failures)
+- gates: PASS (1/1 checks passed)
 - evals: 2/2 passed
 - pending_proposals: 1
 
 ## 3. Product metrics
-- claim_grounding_rate: 1.00 (5/5)
-- playbook_success_rate: 1.00 (2/2)
-- proposal_gate_pass_rate: 1.00 (1/1)
-- retrieval_vs_playbook_delta: 0.80 (4/5)
+- claim_grounding_rate: 1.00 (5/5) - extracted claims whose quote is found in their source chunk
+- playbook_success_rate: 1.00 (2/2) - seed routing/retrieval evals passed by the runtime
+- proposal_gate_pass_rate: 1.00 (1/1) - demo proposal created while repository gates remain green
+- retrieval_vs_playbook_delta: 0.60 (3/5) - capability coverage gained over a retrieval-only artefact, both scored by the same checker
 ```
 
 ## What Each Metric Means
@@ -70,11 +70,13 @@ source_doc: examples/refund_policy.md
 | `proposal_gate_pass_rate` | Whether proposal creation keeps gates green. | Knowledge changes should be reviewable before acceptance. |
 | `retrieval_vs_playbook_delta` | Capability coverage gained beyond retrieval-only baseline. | Makes the RAG-vs-runtime distinction explicit. |
 
-The current delta is seed-level capability coverage, not model accuracy. The
-retrieval-only baseline can retrieve relevant policy text. The execution-first
-path also extracts grounded claims, routes an explicit playbook, runs repeatable
-procedure steps, and creates a reviewable proposal with gates. See
-[`docs/METRICS.md`](../docs/METRICS.md) for the exact checklist and formula.
+The current delta (`3/5 = 0.60`) is seed-level capability coverage scored on
+artefacts by one checker, not model accuracy. The retrieval-only baseline earns
+`2/5` (finds relevant policy text and retrieved claims with verified quotes).
+The execution-first path earns `5/5` by also routing an explicit playbook,
+running repeatable procedure steps, and creating a reviewable proposal with
+green gates. See [`docs/METRICS.md`](../docs/METRICS.md) for the exact checklist
+and formula.
 
 ## Artifacts Created During The Demo
 

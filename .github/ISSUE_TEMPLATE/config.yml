@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation site
+    url: https://2sao7sao.github.io/EvolveKB/
+    about: Hosted overview and entrypoints for EvolveKB
+  - name: Security policy
+    url: https://github.com/2sao7sao/EvolveKB/blob/main/SECURITY.md
+    about: Guidelines for reporting credential leaks or security issues

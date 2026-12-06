@@ -1,58 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" role="img" aria-label="EvolveKB flagship demo terminal output">
   <defs>
     <linearGradient id="termBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#12372f"/>
-      <stop offset="100%" stop-color="#061916"/>
+      <stop offset="0%" stop-color="#111722"/>
+      <stop offset="100%" stop-color="#161D2A"/>
     </linearGradient>
     <style>
-      .chrome{fill:#102821;stroke:#7ca999;stroke-width:1.2}
-      .dot{fill:#f4b35f}
-      .dot2{fill:#df6a4f}
-      .dot3{fill:#5fbf88}
-      .title{font:700 18px 'Avenir Next','Trebuchet MS',sans-serif;fill:#dff5ed}
-      .mono{font:500 18px 'SFMono-Regular','Menlo','Consolas',monospace;fill:#dff5ed}
-      .small{font:500 15px 'SFMono-Regular','Menlo','Consolas',monospace;fill:#dff5ed}
-      .muted{fill:#95b9ad}
-      .ok{fill:#8ee3b0}
-      .warn{fill:#ffd083}
-      .accent{fill:#f4b35f}
-      .panel{fill:#0b261f;stroke:#2d5b4f;stroke-width:1}
-      .label{font:800 13px 'Avenir Next','Trebuchet MS',sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:#95b9ad}
-      .metric{font:800 28px Georgia,'Times New Roman',serif;fill:#f9f0d8}
+      .chrome{fill:#0d121b;stroke:#2B3443;stroke-width:1.2}
+      .dot{fill:#E8B78D}
+      .dot2{fill:#F2A2C7}
+      .dot3{fill:#A3D5C6}
+      .title{font:700 18px -apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif;fill:#F7F5F0}
+      .mono{font:500 18px 'SFMono-Regular','Menlo','Consolas',monospace;fill:#D0D7E4}
+      .small{font:500 15px 'SFMono-Regular','Menlo','Consolas',monospace;fill:#D0D7E4}
+      .muted{fill:#8D99AE}
+      .ok{fill:#A3D5C6}
+      .warn{fill:#E8B78D}
+      .accent{fill:#F7F5F0}
+      .panel{fill:#141b27;stroke:#2B3443;stroke-width:1.2}
+      .label{font:800 13px -apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;fill:#8D99AE}
+      .metric{font:700 28px -apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif;fill:#F7F5F0}
     </style>
   </defs>
-  <rect width="1180" height="720" rx="34" fill="#f4efe3"/>
-  <rect x="42" y="42" width="1096" height="636" rx="24" fill="url(#termBg)" stroke="#93b8a9"/>
-  <rect x="42" y="42" width="1096" height="58" rx="24" class="chrome"/>
-  <circle cx="78" cy="71" r="8" class="dot2"/>
-  <circle cx="104" cy="71" r="8" class="dot"/>
-  <circle cx="130" cy="71" r="8" class="dot3"/>
-  <text x="168" y="78" class="title">EvolveKB demo: document -> executable agent knowledge</text>
+  <rect width="1180" height="720" rx="28" fill="url(#termBg)" stroke="#2B3443" stroke-width="2"/>
+  <rect x="42" y="42" width="1096" height="636" rx="20" fill="url(#termBg)" stroke="#2B3443" stroke-width="1.2"/>
+  <rect x="42" y="42" width="1096" height="58" rx="20" class="chrome"/>
+  <circle cx="78" cy="71" r="7" class="dot2"/>
+  <circle cx="104" cy="71" r="7" class="dot"/>
+  <circle cx="130" cy="71" r="7" class="dot3"/>
+  <text x="168" y="78" class="title">EvolveKB demo: document -&gt; reviewable agent playbook</text>
 
-  <text x="74" y="136" class="mono accent">$ python -m evolvekb.cli demo</text>
+  <text x="74" y="138" class="mono accent">$ python -m evolvekb.cli demo</text>
   <text x="74" y="178" class="mono ok">status: PASS</text>
   <text x="74" y="212" class="mono muted">source_doc: examples/refund_policy.md</text>
 
-  <rect x="74" y="244" width="314" height="124" rx="18" class="panel"/>
+  <rect x="74" y="244" width="314" height="124" rx="16" class="panel"/>
   <text x="98" y="276" class="label">Ingest</text>
   <text x="98" y="314" class="metric">5 / 5</text>
-  <text x="98" y="342" class="small muted">grounded claims</text>
+  <text x="98" y="342" class="small muted">chunk-verified claims</text>
 
-  <rect x="432" y="244" width="314" height="124" rx="18" class="panel"/>
+  <rect x="432" y="244" width="314" height="124" rx="16" class="panel"/>
   <text x="456" y="276" class="label">Runtime Checks</text>
   <text x="456" y="314" class="metric">2 / 2</text>
   <text x="456" y="342" class="small muted">seed evals passed</text>
 
-  <rect x="790" y="244" width="274" height="124" rx="18" class="panel"/>
+  <rect x="790" y="244" width="274" height="124" rx="16" class="panel"/>
   <text x="814" y="276" class="label">Proposal</text>
-  <text x="814" y="314" class="metric">ready</text>
-  <text x="814" y="342" class="small muted">pending review</text>
+  <text x="814" y="314" class="metric">1 / 1</text>
+  <text x="814" y="342" class="small muted">gate passed, pending review</text>
 
-  <text x="74" y="420" class="mono">## Product metrics</text>
-  <text x="98" y="460" class="small ok">claim_grounding_rate:       1.00  (5/5)</text>
-  <text x="98" y="492" class="small ok">playbook_success_rate:      1.00  (2/2)</text>
-  <text x="98" y="524" class="small ok">proposal_gate_pass_rate:    1.00  (1/1)</text>
-  <text x="98" y="556" class="small warn">retrieval_vs_playbook_delta: 0.80  (4/5)</text>
+  <text x="74" y="420" class="mono accent">## 3. Product metrics</text>
+  <text x="98" y="460" class="small ok">claim_grounding_rate:        1.00  (5/5)</text>
+  <text x="98" y="492" class="small ok">playbook_success_rate:       1.00  (2/2)</text>
+  <text x="98" y="524" class="small ok">proposal_gate_pass_rate:     1.00  (1/1)</text>
+  <text x="98" y="556" class="small warn">retrieval_vs_playbook_delta: 0.60  (3/5)  [retrieval 2/5 vs playbook 5/5]</text>
 
-  <text x="74" y="616" class="mono muted">Retrieval finds policy text. EvolveKB adds claims, gates, evals, and reviewable updates.</text>
+  <text x="74" y="618" class="small muted">Synthetic local demo; both arms scored on artefacts by the same checker.</text>
 </svg>

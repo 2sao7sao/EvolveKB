@@ -1,18 +1,26 @@
 # EvolveKB visual assets
 
-This project shares the 7SAO penguin mascot with the other repositories in the portfolio. Project identity is expressed by its own symbol, accent color (`#A3D5C6`), and factual product copy.
+EvolveKB uses the shared 7SAO mascot **Tongtong (童童)** as Layer 02 (Knowledge) of the 7SAO self-evolving agent stack.
 
 | File | Role and consumer |
 | --- | --- |
-| `penguin.png` | Transparent mascot export for this project; used inside the hero source. |
-| `project-mark.svg` | Small vector project identifier; paired with the shared mascot. |
-| `../readme-banner.svg` | Editable, self-contained hero source. The mascot is embedded so the source renders without remote image dependencies. |
-| `../readme-banner.png` | 1600 × 600 GitHub README export, shared by both language editions. |
+| `penguin.png` | Confirmed original Tongtong character export (`reading` pose) from the owner's private `7sao-design` system; scaled proportionally without redrawing or recoloring. |
+| `project-mark.svg` | Small vector book mark paired with the knowledge layer accent (`#A3D5C6`). |
+| `../readme-banner.svg` | Self-contained 1600 × 600 SVG hero source embedding `penguin.png` (`reading` pose) as base64. |
+| `../readme-banner.png` | 1600 × 600 PNG export referenced by `README.md` and `README.zh.md`. |
+| `../../docs/assets/banner-knowledge.svg` | Copy of `readme-banner.svg` inside `docs/assets/` so GitHub Pages (`docs/`) serves the hero without external dependencies. |
 
-## Source and maintenance
+## Palette and layer system
 
-The owner supplied the character reference. The 2026-11-16 mascot illustration was generated with the built-in image generation tool using that reference, then exported at a smaller size for repository use. The new seated-computer pose replaces the earlier waving mascot. It is an illustration, not a product screenshot or an execution result.
+- Ink background: `#111722` → `#161D2A`
+- Structural rules / borders: `#2B3443`
+- Display cream: `#F7F5F0`
+- Body copy: `#D0D7E4`
+- Tongtong scarf mint: `#AFD6C7`
+- Layer 02 (Knowledge) accent: `#A3D5C6` (stack glyph also references Layer 01 Memory `#F2A2C7` and Layer 03 Verification `#E8B78D`)
 
-Keep the gray/cream character, mint scarf, snowflake, and soft hand-drawn texture consistent. Use the project's accent for the surrounding interface and symbol rather than recoloring the character. Keep substantial copy in selectable Markdown and limit banner text to the project name, purpose, and three capabilities.
+## Provenance and fidelity
 
-Edit the SVG source and re-export the PNG together. Verify the result at README width and at a narrow mobile width; keep the asset paths stable. Do not add measured-result badges to the artwork.
+The character in `penguin.png` (`reading` pose) is the confirmed Tongtong original from the owner's private `7sao-design` system. The previous AI-generated painterly laptop mascot (and its generation prompt) as well as the legacy `assets/banner.png` wallpaper were retired so every repository in the 7SAO family preserves exact character fidelity.
+
+Never redraw, recolor, stretch, or regenerate Tongtong; scale proportionally only. Keep measured results and benchmark caveats in selectable Markdown rather than baking metrics into banner artwork.
