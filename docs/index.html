@@ -3,156 +3,388 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EvolveKB | Agent knowledge runtime</title>
+    <title>EvolveKB · Layer 02 Knowledge | 7SAO Self-Evolving Agent Stack</title>
     <style>
       :root {
-        --bg: #f4efe3;
-        --ink: #102821;
-        --muted: #60756e;
-        --panel: #fffaf0;
-        --line: #d8cdb8;
-        --green: #176b54;
-        --amber: #d8842f;
-        --dark: #09231c;
+        --bg0: #0c1119;
+        --bg1: #111722;
+        --panel: #161d2a;
+        --panel-soft: #1a2232;
+        --line: #2b3443;
+        --cream: #f7f5f0;
+        --body: #d0d7e4;
+        --muted: #8d99ae;
+        --accent: #a3d5c6;
+        --memory: #f2a2c7;
+        --verdict: #e8b78d;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        color: var(--ink);
+        color: var(--body);
         background:
-          radial-gradient(circle at 12% 8%, #d8eadc 0, transparent 26%),
-          radial-gradient(circle at 86% 2%, #ffe0b6 0, transparent 24%),
-          linear-gradient(135deg, #f7f0df, #eef5ea 52%, #fff8ec);
-        font: 16px/1.55 "Avenir Next", "Trebuchet MS", Verdana, sans-serif;
+          radial-gradient(circle at 82% 8%, rgba(163, 213, 198, 0.12) 0, transparent 34%),
+          linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 100%);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
       }
-      main { max-width: 1180px; margin: 0 auto; padding: 44px 22px 68px; }
-      header {
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.9fr);
-        gap: 30px;
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 72px; }
+      .stack-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
         align-items: center;
-        min-height: 560px;
+        gap: 12px;
+        padding: 12px 18px;
+        margin-bottom: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(22, 29, 42, 0.85);
+        font-size: 14px;
+        color: var(--muted);
       }
-      h1 {
+      .stack-bar strong { color: var(--cream); }
+      .hero-banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      }
+      .intro {
+        margin-top: 24px;
+        padding: 24px 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--panel);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .intro p {
         margin: 0;
-        font: 900 clamp(48px, 8vw, 104px)/0.88 Georgia, "Times New Roman", serif;
-        letter-spacing: -0.06em;
+        max-width: 680px;
+        font-size: 18px;
+        color: var(--cream);
       }
-      h2 { margin: 0 0 14px; font: 800 28px/1.1 Georgia, "Times New Roman", serif; }
-      p { margin: 0 0 14px; }
-      code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
-      .eyebrow { color: var(--amber); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
-      .subtitle { max-width: 760px; margin-top: 24px; color: var(--muted); font-size: 21px; }
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; }
       .button {
         display: inline-flex;
         align-items: center;
-        border: 1px solid var(--green);
+        border: 1px solid var(--accent);
         border-radius: 999px;
-        padding: 12px 17px;
-        color: var(--panel);
-        background: var(--green);
-        text-decoration: none;
-        font-weight: 800;
+        padding: 10px 16px;
+        color: #111722;
+        background: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
       }
-      .button.secondary { color: var(--green); background: rgba(255,255,255,0.54); }
-      .hero-card, .panel, .metric {
+      .button:hover { text-decoration: none; opacity: 0.92; }
+      .button.secondary {
+        color: var(--cream);
+        background: var(--panel-soft);
+        border-color: var(--line);
+      }
+      h2 {
+        margin: 0 0 12px;
+        color: var(--cream);
+        font: 700 24px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        margin: 0 0 8px;
+        color: var(--cream);
+        font-size: 17px;
+      }
+      p { margin: 0 0 12px; }
+      code, pre {
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 14px;
+      }
+      pre {
+        margin: 12px 0 0;
+        padding: 14px 16px;
+        border-radius: 12px;
         border: 1px solid var(--line);
-        background: rgba(255, 250, 240, 0.88);
-        border-radius: 26px;
-        box-shadow: 0 22px 60px rgba(16, 40, 33, 0.1);
+        background: #0d121b;
+        color: var(--cream);
+        overflow-x: auto;
       }
-      .hero-card { padding: 24px; }
-      .flow { display: grid; gap: 12px; }
-      .flow div { padding: 14px 16px; border: 1px solid #d9d0bd; border-radius: 16px; background: #fffdf7; font-weight: 800; }
+      .section { margin-top: 26px; }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .metric, .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 20px;
+      }
+      .metric { padding: 18px 20px; }
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .metric strong {
+        display: block;
+        margin-top: 8px;
+        color: var(--cream);
+        font-size: 26px;
+      }
+      .metric small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .caption {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
       .grid { display: grid; gap: 18px; }
       .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .panel { padding: 24px; }
-      .section { padding-top: 28px; }
-      .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-      .metric { padding: 18px; }
-      .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-      .metric strong { display: block; margin-top: 8px; font-size: 26px; }
-      .screenshot { width: 100%; border-radius: 24px; border: 1px solid var(--line); background: #fff; }
-      table { width: 100%; border-collapse: collapse; }
-      td, th { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-      th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
-      @media (max-width: 880px) {
-        header, .grid.two, .grid.three, .metrics { grid-template-columns: 1fr; }
-        header { min-height: auto; }
+      .screenshot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+      }
+      table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      th, td {
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14.5px;
+      }
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      @media (max-width: 860px) {
+        .metrics, .grid.two { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <main>
+      <nav class="stack-bar" aria-label="7SAO agent stack">
+        <span>Layer 02 of the 7SAO self-evolving agent stack</span>
+        <span>
+          <a href="https://github.com/2sao7sao/EvolveMemory">EvolveMemory</a> (person) ·
+          <strong>EvolveKB</strong> (knowledge) ·
+          <a href="https://github.com/2sao7sao/Lean-4-Agent-Eval">Lean-4-Agent-Eval</a> (verification)
+        </span>
+      </nav>
+
       <header>
-        <section>
-          <div class="eyebrow">Agent Knowledge Runtime</div>
-          <h1>EvolveKB</h1>
-          <p class="subtitle">
-            Turn documents into executable, verifiable, and evolvable agent knowledge:
-            grounded claims, usage playbooks, SKILL.md procedures, gates, evals, and
-            reviewable proposals.
+        <img
+          class="hero-banner"
+          src="./assets/banner-knowledge.svg"
+          alt="EvolveKB — Layer 02 Knowledge of the 7SAO Self-Evolving Agent Stack, featuring Tongtong reading"
+        />
+        <div class="intro">
+          <p>
+            Turn documents into evidence-backed playbooks that agents can execute,
+            trace, test, and update through review.
           </p>
           <div class="actions">
-            <a class="button" href="https://github.com/2sao7sao/EvolveKB">GitHub</a>
-            <a class="button secondary" href="https://github.com/2sao7sao/EvolveKB/blob/main/examples/evolution_loop.md">Read demo</a>
+            <a class="button" href="https://github.com/2sao7sao/EvolveKB">GitHub (v0.5.0)</a>
+            <a class="button secondary" href="https://github.com/2sao7sao/EvolveKB/blob/main/README.zh.md">简体中文</a>
+            <a class="button secondary" href="https://github.com/2sao7sao/EvolveKB/blob/main/docs/code-review-2026-11-27.md">2026-11-27 Evaluation</a>
             <a class="button secondary" href="https://github.com/2sao7sao/EvolveKB/blob/main/CONTRIBUTING.md">Contribute</a>
           </div>
-        </section>
-        <aside class="hero-card">
-          <h2>Documents should become agent behavior.</h2>
-          <div class="flow">
-            <div>1. Ingest source documents</div>
-            <div>2. Extract claims with evidence</div>
-            <div>3. Create typed knowledge assets</div>
-            <div>4. Bind usage playbooks and skills</div>
-            <div>5. Verify with gates and evals</div>
-            <div>6. Propose reviewable updates</div>
-          </div>
-        </aside>
+        </div>
       </header>
 
-      <section class="metrics">
-        <div class="metric"><span>Local tests · 2026-11-16</span><strong>97 passed</strong></div>
-        <div class="metric"><span>Claims grounded</span><strong>5 / 5</strong></div>
-        <div class="metric"><span>Playbook evals</span><strong>2 / 2</strong></div>
-        <div class="metric"><span>Seed capability coverage delta</span><strong>4 / 5</strong></div>
+      <section class="metrics" aria-label="Verified local checks">
+        <div class="metric">
+          <span>Local checks · 2026-12-05</span>
+          <strong>104 passed</strong>
+          <small>pytest + 12/12 seed evals</small>
+        </div>
+        <div class="metric">
+          <span>Claim grounding</span>
+          <strong>5 / 5</strong>
+          <small>quotes verified in source chunks</small>
+        </div>
+        <div class="metric">
+          <span>Demo evals &amp; gate</span>
+          <strong>2 / 2 · 1 / 1</strong>
+          <small>routing/retrieval seeds &amp; proposal gate</small>
+        </div>
+        <div class="metric">
+          <span>Capability delta (measured)</span>
+          <strong>3 / 5 (0.60)</strong>
+          <small>retrieval arm 2/5 vs playbook 5/5</small>
+        </div>
       </section>
-
-      <p style="margin-top:16px;color:var(--muted)">Synthetic demo and local fixture checks at commit 28af622; not a production benchmark. <a href="https://github.com/2sao7sao/EvolveKB/blob/main/docs/maintenance.md">Verification scope and roadmap</a>.</p>
+      <p class="caption">
+        Re-verified on 2026-12-05 against <code>ffa5b6f</code> (Python 3.11.7) on synthetic fixtures.
+        Measures local execution-path capabilities, not production readiness or retrieval superiority.
+        <a href="https://github.com/2sao7sao/EvolveKB/blob/main/docs/METRICS.md">Metric formulas &amp; denominators</a>.
+      </p>
 
       <section class="section grid two">
         <div class="panel">
-          <h2>Why not plain RAG?</h2>
-          <p>Plain retrieval can find related paragraphs. It does not usually know how a policy, runbook, design rule, or research note should be applied.</p>
-          <p>EvolveKB separates what the system knows from how the agent should use it, then validates behavior before accepting knowledge changes.</p>
+          <h2>Governed knowledge, not search-only RAG</h2>
+          <p>
+            Retrieval supplies candidate evidence; usage playbooks and <code>SKILL.md</code>
+            procedures decide how to apply it; gates and proposals make knowledge updates
+            auditable and reversible.
+          </p>
+          <p>
+            EvolveKB is currently a local deterministic prototype: its runtime renders
+            structured evidence templates rather than calling an LLM directly.
+          </p>
         </div>
         <div class="panel">
-          <h2>Run the flagship demo</h2>
-          <p>The demo ingests a synthetic refund policy, generates grounded claims, creates a proposal, runs evals, and keeps the current working tree untouched.</p>
-          <code>python -m evolvekb.cli demo</code>
+          <h2>Quick start (no API key)</h2>
+          <p>Run the synthetic refund-policy loop in an isolated temporary workspace:</p>
+          <pre>git clone https://github.com/2sao7sao/EvolveKB.git
+cd EvolveKB
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m evolvekb.cli demo</pre>
         </div>
       </section>
 
       <section class="section">
-        <img class="screenshot" src="./assets/evolvekb-demo-terminal.svg" alt="Static illustration of EvolveKB synthetic demo output" />
+        <img
+          class="screenshot"
+          src="./assets/evolvekb-demo-terminal.svg"
+          alt="Static illustration of EvolveKB synthetic demo output showing 0.60 capability delta"
+        />
       </section>
 
       <section class="section panel">
-        <h2>What it provides</h2>
+        <h2>Current evidence: first real-corpus pilot (2026-11-27)</h2>
+        <p>
+          Evaluated on 10 questions over the repository's own 10 markdown documents (~28 KB)
+          with <code>deepseek-flash</code> and an LLM judge
+          (<a href="https://github.com/2sao7sao/EvolveKB/blob/main/docs/code-review-2026-11-27.md">full report</a>;
+          not re-run in the 2026-12-05 docs pass because it requires paid API calls):
+        </p>
         <table>
-          <thead><tr><th>Layer</th><th>Role</th><th>Why it matters</th></tr></thead>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Pilot mean (0–2)</th>
+              <th>Evidence recall@4</th>
+              <th>Reliability pass@1</th>
+              <th>pass@5</th>
+              <th>pass^5</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>Knowledge assets</td><td>Typed claims, concepts, evidence, and source refs.</td><td>Knowledge becomes inspectable and versionable.</td></tr>
-            <tr><td>Usage assets</td><td>Intent-specific rules for applying knowledge.</td><td>The agent knows when and how to use what it knows.</td></tr>
-            <tr><td>Skills</td><td>Executable SKILL.md procedures.</td><td>Knowledge becomes repeatable behavior.</td></tr>
-            <tr><td>Gates + evals</td><td>Validation before updates are accepted.</td><td>Checks known constraints and seed regressions.</td></tr>
-            <tr><td>Proposals</td><td>Reviewable knowledge changes.</td><td>Practice updates the KB without black-box writes.</td></tr>
+            <tr>
+              <td>Independent BM25 RAG (top-4 chunks)</td>
+              <td><strong>1.40</strong></td>
+              <td><strong>8 / 9</strong></td>
+              <td><strong>0.28</strong></td>
+              <td><strong>0.50</strong></td>
+              <td><strong>0.10</strong></td>
+            </tr>
+            <tr>
+              <td>EvolveKB with corpus ingested (9 blocks)</td>
+              <td>1.00</td>
+              <td>4 / 9</td>
+              <td>0.16</td>
+              <td>0.30</td>
+              <td>0.00</td>
+            </tr>
+            <tr>
+              <td>Long context (all docs concatenated)</td>
+              <td>1.10</td>
+              <td>9 / 9 (trivial)</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>EvolveKB default KB (2 blocks)</td>
+              <td>0.40</td>
+              <td>n/a</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="caption">
+          Why plain BM25 wins today: EvolveKB's lexical index currently sees block summaries,
+          concepts, and tags rather than chunk bodies
+          (<a href="https://github.com/2sao7sao/EvolveKB/issues/20">issue #20</a>), and
+          <code>EvidencePack</code> lacks an explicit <code>insufficient_evidence</code> execution stop.
+        </p>
+      </section>
+
+      <section class="section panel">
+        <h2>Architecture &amp; open roadmap</h2>
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Current state</th><th>Next acceptance step</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chunk-level evidence retrieval</td>
+              <td>Blocks indexed by <code>name + summary + concepts + tags</code> only (4/9 recall@4).</td>
+              <td>Index chunk bodies with <code>chunk_ids</code> and match ≥ 8/9 BM25 recall@4 (<a href="https://github.com/2sao7sao/EvolveKB/issues/20">#20</a>).</td>
+            </tr>
+            <tr>
+              <td>Evidence sufficiency gate</td>
+              <td><code>EvidencePack</code> lists missing reasons, but playbooks still render templates on thin evidence.</td>
+              <td>Add <code>insufficient_evidence</code> precondition so unanswerable queries refuse cleanly (<a href="https://github.com/2sao7sao/EvolveKB/blob/main/docs/code-review-2026-11-27.md">review §5</a>).</td>
+            </tr>
+            <tr>
+              <td>Claim grounding &amp; demo metrics</td>
+              <td>Substring verification against <code>kb/chunks/*.jsonl</code> and artefact-scored 0.60 delta shipped in v0.5.0.</td>
+              <td>Extend claim-level delta proposals (add / supersede / invalidate) beyond whole-file rewrites.</td>
+            </tr>
+            <tr>
+              <td>Runtime convergence &amp; real-task acceptance</td>
+              <td>Python entrypoints live alongside legacy <code>PROC_IMPL</code> fallback; local file proposals/rollback.</td>
+              <td>Complete <code>PROC_IMPL</code> migration and end-to-end real-document acceptance (<a href="https://github.com/2sao7sao/EvolveKB/issues/13">#13</a>).</td>
+            </tr>
           </tbody>
         </table>
       </section>
+
+      <footer>
+        <span>EvolveKB · Apache-2.0 License</span>
+        <span>
+          <a href="https://github.com/2sao7sao/EvolveMemory">EvolveMemory</a> ·
+          <a href="https://github.com/2sao7sao/EvolveKB">EvolveKB</a> ·
+          <a href="https://github.com/2sao7sao/Lean-4-Agent-Eval">Lean-4-Agent-Eval</a>
+        </span>
+      </footer>
     </main>
   </body>
 </html>
