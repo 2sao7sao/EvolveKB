@@ -86,7 +86,7 @@ unreferenced legacy `assets/banner.png` wallpaper was removed during the
 
 ## Brand assets
 
-Both language editions and `docs/index.html` use the 1600 × 600 7SAO Knowledge Layer hero (`#A3D5C6` accent) with the confirmed original Tongtong (`reading` pose) from `7sao-design`. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
+The original banners and `docs/index.html` use the 1600 × 600 7SAO Knowledge Layer hero (`#A3D5C6` accent) with the confirmed original Tongtong (`reading` pose) from `7sao-design`. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
 
 ## 2026-12-05 verification update (`v0.5.0` preparation)
 

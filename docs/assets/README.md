@@ -6,7 +6,7 @@ Copy of `assets/readme-banner.svg` from the 7SAO brand kit (Layer 02 Knowledge, 
 
 ## `evolvekb-demo-terminal.svg`
 
-Static terminal-style SVG used in the README and `docs/index.html`. It summarizes the output of:
+Static terminal-style SVG used in the [experiment log](../experiment-log.md) and `docs/index.html`. It summarizes the output of:
 
 ```bash
 python -m evolvekb.cli demo
